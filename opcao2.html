@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMR Indústria — Microusinagem de Precisão para Dispositivos Médicos</title>
+    <meta name="description" content="DMR Indústria — Referência nacional em microusinagem e fabricação de peças semiacabadas para dispositivos médicos.">
+    <meta name="author" content="DMR Ind. e Com. de Materiais Odontológicos Ltda">
+
+    <!-- JUST Sans — fonte institucional da identidade visual -->
+    <link href="https://fonts.cdnfonts.com/css/just-sans" rel="stylesheet">
+
+    <style>
+        /* ═══════════════════════════════════════════════
+           IDENTIDADE VISUAL DMR INDÚSTRIA — KRMS
+           Cores: #2F6666 · #26546F · #CCCCCC · #666666
+           Fonte: JUST Sans (Bold / Medium / Regular)
+           ═══════════════════════════════════════════════ */
+        :root {
+            --verde-petroleo: #2F6666;
+            --azul-aco: #26546F;
+            --cinza-gelo: #CCCCCC;
+            --cinza-medio: #666666;
+            --branco: #FFFFFF;
+            --preto: #1A1A1A;
+            --bg: #F8F8F7;
+            --font: 'JUST Sans', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+        body {
+            font-family: var(--font);
+            font-weight: 400;
+            color: var(--cinza-medio);
+            background: var(--branco);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.7;
+        }
+
+        ::selection { background: var(--verde-petroleo); color: var(--branco); }
+
+        /* ═══════ HEADER ═══════ */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: var(--branco);
+            border-bottom: 1px solid var(--cinza-gelo);
+            height: 76px;
+        }
+        .header-inner {
+            max-width: 1080px; margin: 0 auto; padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo { text-decoration: none; display: flex; align-items: center; }
+        .logo img { height: 48px; width: auto; }
+
+        .nav { display: flex; align-items: center; gap: 2.5rem; }
+        .nav a {
+            text-decoration: none; font-size: 0.78rem; font-weight: 500;
+            letter-spacing: 0.3px; color: var(--cinza-medio);
+            transition: color 0.3s;
+        }
+        .nav a:hover { color: var(--verde-petroleo); }
+
+        .burger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+        .burger span { display: block; width: 20px; height: 1.5px; background: var(--cinza-medio); margin: 4px 0; }
+
+        /* ═══════ HERO ═══════ */
+        .hero {
+            padding: 156px 2rem 96px;
+            background: var(--branco);
+            position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 76px; left: 0; right: 0;
+            height: 2px; background: var(--verde-petroleo);
+        }
+
+        .hero-inner {
+            max-width: 1080px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+            font-weight: 800;
+            color: var(--preto); line-height: 1.2; margin-bottom: 1.5rem;
+        }
+        .hero-text p {
+            font-size: 1rem; font-weight: 400;
+            color: var(--cinza-medio); line-height: 1.8;
+            max-width: 440px; margin-bottom: 2rem;
+        }
+
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-block; padding: 13px 28px;
+            font-family: var(--font); font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.3px; text-decoration: none;
+            transition: all 0.3s; cursor: pointer; border: none;
+        }
+        .btn-verde { background: var(--verde-petroleo); color: var(--branco); }
+        .btn-verde:hover { background: #245a5a; }
+        .btn-azul { background: transparent; color: var(--azul-aco); border: 1px solid var(--azul-aco); }
+        .btn-azul:hover { background: var(--azul-aco); color: var(--branco); }
+
+        .hero-logo {
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg); border: 1px solid var(--cinza-gelo);
+            padding: 3rem; aspect-ratio: 1;
+        }
+        .hero-logo img { width: 75%; max-width: 280px; height: auto; }
+
+        .sep-verde { height: 2px; background: var(--verde-petroleo); }
+        .sep-azul { height: 2px; background: var(--azul-aco); }
+
+        /* ═══════ SEÇÕES ═══════ */
+        .section { padding: 80px 2rem; }
+        .section-bg { background: var(--bg); }
+        .container { max-width: 1080px; margin: 0 auto; }
+
+        .label {
+            font-size: 0.7rem; font-weight: 800;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--verde-petroleo); margin-bottom: 1rem;
+        }
+        .title {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800;
+            color: var(--preto); line-height: 1.25; margin-bottom: 1.2rem;
+        }
+        .text {
+            font-size: 0.95rem; font-weight: 400;
+            color: var(--cinza-medio); line-height: 1.85; max-width: 540px;
+        }
+        .text + .text { margin-top: 0.8rem; }
+        .text strong { color: var(--preto); font-weight: 800; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; align-items: start; }
+
+        .panel {
+            background: var(--branco); border: 1px solid var(--cinza-gelo);
+            padding: 2rem; position: relative;
+        }
+        .section-bg .panel { background: var(--branco); }
+        .panel::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 2px; background: var(--verde-petroleo);
+        }
+        .panel-title {
+            font-size: 0.75rem; font-weight: 800; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--verde-petroleo); margin-bottom: 0.8rem;
+        }
+        .panel p { font-size: 0.9rem; font-weight: 400; color: var(--cinza-medio); line-height: 1.8; }
+
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 1.5rem; border-top: 1px solid var(--cinza-gelo); }
+        .stat { padding: 1.2rem 0; border-bottom: 1px solid var(--cinza-gelo); }
+        .stat:nth-child(odd) { padding-right: 1.2rem; border-right: 1px solid var(--cinza-gelo); }
+        .stat:nth-child(even) { padding-left: 1.2rem; }
+        .stat-val { font-size: 1.5rem; font-weight: 800; color: var(--verde-petroleo); line-height: 1; }
+        .stat-lbl { font-size: 0.7rem; font-weight: 400; color: var(--cinza-medio); margin-top: 0.3rem; }
+
+        .diff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 2.5rem; }
+        .diff-card {
+            padding: 2rem; border: 1px solid var(--cinza-gelo);
+            margin-left: -1px; margin-top: -1px;
+            transition: background 0.3s;
+        }
+        .diff-card:hover { background: var(--bg); }
+        .diff-num { font-size: 0.65rem; font-weight: 800; color: var(--verde-petroleo); letter-spacing: 1px; margin-bottom: 1rem; }
+        .diff-card h3 { font-size: 0.95rem; font-weight: 800; color: var(--preto); margin-bottom: 0.5rem; }
+        .diff-card p { font-size: 0.88rem; font-weight: 400; color: var(--cinza-medio); line-height: 1.75; }
+
+        .manifesto { padding: 70px 2rem; background: var(--verde-petroleo); text-align: center; }
+        .manifesto-inner { max-width: 700px; margin: 0 auto; }
+        .manifesto p { font-size: clamp(0.92rem, 1.4vw, 1.05rem); font-weight: 400; color: var(--branco); line-height: 1.9; opacity: 0.9; }
+        .manifesto p + p { margin-top: 1rem; }
+        .manifesto .manifesto-destaque { font-weight: 800; opacity: 1; }
+        .manifesto .manifesto-sign {
+            margin-top: 1.5rem; font-size: 0.7rem; font-weight: 800;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
+        .c-list { display: flex; flex-direction: column; gap: 1.5rem; }
+        .c-item { display: flex; gap: 1rem; align-items: flex-start; }
+        .c-icon {
+            width: 40px; height: 40px; min-width: 40px;
+            border: 1px solid var(--cinza-gelo);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .c-icon svg { width: 16px; height: 16px; stroke: var(--verde-petroleo); stroke-width: 1.5; fill: none; }
+        .c-item h4 { font-size: 0.78rem; font-weight: 800; color: var(--preto); margin-bottom: 0.1rem; }
+        .c-item p, .c-item a { font-size: 0.88rem; font-weight: 400; color: var(--cinza-medio); text-decoration: none; line-height: 1.5; }
+        .c-item a:hover { color: var(--verde-petroleo); }
+        .c-cta { margin-top: 2rem; }
+        .c-map { border: 1px solid var(--cinza-gelo); overflow: hidden; min-height: 300px; }
+        .c-map iframe { width: 100%; height: 100%; min-height: 300px; border: none; }
+
+        .footer { background: var(--bg); border-top: 2px solid var(--azul-aco); padding: 2.5rem 2rem 1.5rem; }
+        .footer-inner { max-width: 1080px; margin: 0 auto; }
+        .footer-grid {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.5rem;
+            padding-bottom: 1.5rem; border-bottom: 1px solid var(--cinza-gelo);
+        }
+        .f-brand .f-logo { margin-bottom: 0.8rem; }
+        .f-brand .f-logo img { height: 36px; width: auto; }
+        .f-brand p { font-size: 0.8rem; font-weight: 400; color: var(--cinza-medio); line-height: 1.7; max-width: 260px; }
+        .f-col h5 { font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--preto); margin-bottom: 0.8rem; }
+        .f-col a { display: block; font-size: 0.8rem; font-weight: 400; color: var(--cinza-medio); text-decoration: none; padding: 0.15rem 0; transition: color 0.3s; }
+        .f-col a:hover { color: var(--verde-petroleo); }
+        .footer-bottom {
+            display: flex; justify-content: space-between; flex-wrap: wrap;
+            gap: 0.5rem; padding-top: 1.2rem;
+            font-size: 0.68rem; font-weight: 400; color: var(--cinza-gelo); line-height: 1.7;
+        }
+        .footer-bottom strong { color: var(--cinza-medio); font-weight: 800; }
+
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.vis { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .hero-inner, .grid-2, .contato-grid { grid-template-columns: 1fr; }
+            .hero-logo { display: none; }
+            .diff-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+        @media (max-width: 600px) {
+            .nav {
+                display: none; position: fixed; top: 76px; left: 0; right: 0;
+                background: var(--branco); flex-direction: column; padding: 1.5rem 2rem;
+                border-bottom: 1px solid var(--cinza-gelo); gap: 1rem;
+            }
+            .nav.open { display: flex; }
+            .burger { display: block; }
+            .hero { padding: 130px 1.5rem 60px; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; text-align: center; }
+            .section { padding: 60px 1.5rem; }
+            .manifesto { padding: 50px 1.5rem; }
+            .stats { grid-template-columns: 1fr; }
+            .stat:nth-child(odd) { padding-right: 0; border-right: none; }
+            .stat:nth-child(even) { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
+        <a href="#inicio" class="logo">
+            <img src="logo_dmr_header.png" alt="DMR Indústria">
+        </a>
+        <nav class="nav" id="nav">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#como">Como</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <button class="burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <h1>Transformamos ideias em peças de alta precisão.</h1>
+            <p>Somos especialistas em microusinagem e entendemos a responsabilidade de produzir para o setor da saúde. Trabalhamos com método, rigor e um padrão de qualidade que nasce da nossa própria trajetória.</p>
+            <div class="hero-btns">
+                <a href="#contato" class="btn btn-verde">Fale Conosco</a>
+                <a href="#sobre" class="btn btn-azul">Conheça a DMR</a>
+            </div>
+        </div>
+        <div class="hero-logo">
+            <img src="logo_dmr_web.png" alt="DMR Indústria">
+        </div>
+    </div>
+</section>
+
+<div class="sep-verde"></div>
+
+<!-- O QUE É -->
+<section class="section section-bg" id="sobre">
+    <div class="container">
+        <div class="grid-2">
+            <div class="reveal">
+                <p class="label">O Que É</p>
+                <h2 class="title">Uma indústria de microusinagem especializada na fabricação de peças semiacabadas para dispositivos médicos.</h2>
+                <p class="text">A DMR oferece todo o processo até a finalização da produção (a embalagem é responsabilidade do cliente).</p>
+            </div>
+            <div class="reveal">
+                <div class="panel">
+                    <p class="panel-title">Por Que</p>
+                    <p>Para ser referência nacional na terceirização de componentes para dispositivos médicos, oferecendo segurança, precisão e confiabilidade aos fabricantes que precisam ampliar sua capacidade produtiva sem perder qualidade.</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMO -->
+<section class="section" id="como">
+    <div class="container">
+        <div class="grid-2">
+            <div class="reveal">
+                <p class="label">Como</p>
+                <h2 class="title">Gestão rigorosa, controle de qualidade forte e alta precisão em microusinagem.</h2>
+                <p class="text">Com um know-how construído ao longo de anos produzindo para o setor da saúde. A empresa entende a dor do cliente porque já viveu exatamente as mesmas demandas de produção.</p>
+            </div>
+            <div class="reveal">
+                <p class="label">Personalidade</p>
+                <p class="text">A DMR é uma marca <strong>séria, sólida e técnica</strong>, construída sobre uma trajetória de superação e resiliência. Carrega maturidade profissional, excelência operacional e profundo respeito pelo setor da saúde.</p>
+                <p class="text">É <strong>discreta, precisa e comprometida</strong>, atuando sempre com responsabilidade, rigor e controle. Ao mesmo tempo, mantém uma postura <strong>jovem e inovadora</strong>, aberta ao novo e orientada à melhoria contínua.</p>
+                <p class="text">A DMR se posiciona como uma empresa firme, confiável e leal, que valoriza a precisão, a qualidade e o trabalho bem-feito. Uma marca forte, que se reinventa sem perder sua essência.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="section section-bg" id="diferenciais">
+    <div class="container">
+        <div class="reveal">
+            <p class="label">Diferenciais</p>
+            <h2 class="title">Não apenas fabrica — cria soluções que dão forma ao possível.</h2>
+            <p class="text">A DMR transforma ideias e necessidades técnicas em peças reais, funcionais e de alta precisão. Seu papel no mercado é materializar projetos complexos com excelência, unindo engenharia, microusinagem e conhecimento profundo do setor da saúde. É uma marca movida por método, visão e domínio técnico.</p>
+        </div>
+        <div class="diff-grid reveal">
+            <div class="diff-card">
+                <p class="diff-num">01</p>
+                <h3>Autoria Técnica</h3>
+                <p>Cada peça nasce de conhecimento acumulado e precisão absoluta.</p>
+            </div>
+            <div class="diff-card">
+                <p class="diff-num">02</p>
+                <h3>Inovação Responsável</h3>
+                <p>Cria com inteligência, segurança e rigor.</p>
+            </div>
+            <div class="diff-card">
+                <p class="diff-num">03</p>
+                <h3>Soluções que Ganham Forma</h3>
+                <p>Transforma desenhos e demandas em componentes reais e confiáveis.</p>
+            </div>
+            <div class="diff-card">
+                <p class="diff-num">04</p>
+                <h3>Construção de Possibilidades</h3>
+                <p>Ajuda outras empresas a crescerem por meio da sua capacidade de produzir.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+    <div class="manifesto-inner reveal">
+        <p>Na DMR Indústria, transformar ideias em peças de alta precisão é o que fazemos todos os dias. Somos especialistas em microusinagem e entendemos a responsabilidade de produzir para o setor da saúde. Por isso, trabalhamos com método, rigor e um padrão de qualidade que nasce da nossa própria trajetória.</p>
+        <p>Aqui, cada detalhe importa. Cada projeto é tratado como único. Cada peça é desenvolvida para gerar confiança, performance e segurança a quem depende de nós.</p>
+        <p>Unimos experiência real, tecnologia e controle total do processo para entregar soluções consistentes, feitas com inteligência e precisão.</p>
+        <p class="manifesto-destaque">Nosso compromisso é simples: ajudar empresas a produzirem mais e melhor, transformando demandas técnicas em resultados concretos.</p>
+        <p class="manifesto-sign">DMR Indústria. Criamos com exatidão. Entregamos com confiança.</p>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section" id="contato">
+    <div class="container">
+        <div class="reveal">
+            <p class="label">Contato</p>
+            <h2 class="title">Fale com a nossa equipe.</h2>
+            <p class="text">Estamos prontos para entender sua demanda e apresentar a melhor solução de produção.</p>
+        </div>
+        <div class="contato-grid">
+            <div class="c-list reveal">
+                <div class="c-item">
+                    <div class="c-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+                    <div><h4>Telefone</h4><p>A definir</p></div>
+                </div>
+                <div class="c-item">
+                    <div class="c-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+                    <div><h4>WhatsApp</h4><p>A definir</p></div>
+                </div>
+                <div class="c-item">
+                    <div class="c-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                    <div><h4>E-mail</h4><p>A definir</p></div>
+                </div>
+                <div class="c-item">
+                    <div class="c-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <div><h4>Endereço</h4><p>R. Eucaliptos, 36 — Parque das Árvores<br>Parnamirim/RN — CEP 59154-265</p></div>
+                </div>
+                <div class="c-cta">
+                    <a href="#contato" class="btn btn-verde">Solicitar Orçamento</a>
+                </div>
+            </div>
+            <div class="c-map reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3969.3!2d-35.26!3d-5.91!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwNTQnMzYuMCJTIDM1wrAxNSczNi4wIlc!5e0!3m2!1spt-BR!2sbr!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="sep-azul"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="f-brand">
+                <div class="f-logo">
+                    <img src="logo_dmr_header.png" alt="DMR Indústria">
+                </div>
+                <p>Microusinagem de alta precisão para o setor de dispositivos médicos. Criamos com exatidão. Entregamos com confiança.</p>
+            </div>
+            <div class="f-col">
+                <h5>Navegação</h5>
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#como">Como</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="f-col">
+                <h5>Contato</h5>
+                <a>Telefone: a definir</a>
+                <a>WhatsApp: a definir</a>
+                <a>E-mail: a definir</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div><strong>DMR Ind. e Com. de Materiais Odontológicos Ltda</strong> — CNPJ: 11.812.152/0001-05<br>R. Eucaliptos, 36 — Parque das Árvores — Parnamirim/RN — CEP 59154-265</div>
+            <div>&copy; <span id="yr"></span> DMR Indústria</div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    document.getElementById('burger').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+    document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('open')));
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); }});
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
